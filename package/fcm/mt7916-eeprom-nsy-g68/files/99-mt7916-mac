@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+# Give the NSY G68-PLUS MT7916 a per-device WiFi MAC.
+#
+# The shipped mt7916_eeprom.bin carries a fixed MAC (same on every unit).
+# Patch its MAC field (offset 4, 6 bytes) with an address derived from the
+# eMMC CID so each device is unique, then reload the driver so the change
+# takes effect on this first boot too. Runs once (uci-defaults).
+#
+. /lib/functions/system.sh
+
+EEPROM=/lib/firmware/mediatek/mt7916_eeprom.bin
+[ -f "$EEPROM" ] || exit 0
+
+base=$(macaddr_generate_from_mmc_cid mmcblk0)
+[ -n "$base" ] || exit 0
+
+# +4 keeps clear of the wired MACs (wan=base, lan=base+1).
+wifimac=$(macaddr_add "$base" 4)
+
+i=4
+for b in $(echo "$wifimac" | tr ':' ' '); do
+	printf "\\x$b" | dd of="$EEPROM" bs=1 seek=$i count=1 conv=notrunc 2>/dev/null
+	i=$((i + 1))
+done
+
+# Reload so the freshly patched MAC is used on this boot.
+if [ -d /sys/class/ieee80211/phy0 ]; then
+	wifi down >/dev/null 2>&1
+	rmmod mt7915e >/dev/null 2>&1
+	modprobe mt7915e >/dev/null 2>&1
+fi
+
+exit 0

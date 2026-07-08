@@ -208,6 +208,18 @@ define Device/lunzn_fastrhino-r66s
 endef
 TARGET_DEVICES += lunzn_fastrhino-r66s
 
+define Device/nsy_g68-plus
+  $(Device/rk3568)
+  DEVICE_VENDOR := NSY
+  DEVICE_MODEL := G68-PLUS
+  DEVICE_DTS := rk3568-nsy-g68-plus
+  # Reuses the NanoPi R5C U-Boot: an eMMC-capable rk3568 loader
+  # (CONFIG_MMC_SDHCI + &sdhci enabled). R66S U-Boot is SD-only (no eMMC).
+  UBOOT_DEVICE_NAME := nanopi-r5c-rk3568
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7916-firmware mt7916-eeprom-nsy-g68 kmod-dsa-rtl8365mb wpad-openssl
+endef
+TARGET_DEVICES += nsy_g68-plus
+
 define Device/pine64_rock64
   $(Device/rk3328)
   DEVICE_VENDOR := Pine64

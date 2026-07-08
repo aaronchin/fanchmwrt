@@ -59,6 +59,9 @@ rockchip_setup_interfaces()
 	sinovoip,rk3568-bpi-r2pro)
 		ucidef_set_interfaces_lan_wan 'lan0 lan1 lan2 lan3' 'eth0'
 		;;
+	nsy,g68-plus)
+		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
+		;;
 	*)
 		ucidef_set_interface_lan 'eth0'
 		;;
@@ -80,7 +83,8 @@ rockchip_setup_macs()
 	friendlyarm,nanopi-r76s|\
 	hinlink,h28k|\
 	linkease,easepi-r1|\
-	lunzn,fastrhino-r66s)
+	lunzn,fastrhino-r66s|\
+	nsy,g68-plus)
 		wan_mac=$(macaddr_generate_from_mmc_cid mmcblk0)
 		lan_mac=$(macaddr_add "$wan_mac" 1)
 		;;
