@@ -3,3 +3,6 @@ src-git luci https://git.openwrt.org/project/luci.git^75e41cba5160281b2d1dca9227
 src-git routing https://git.openwrt.org/feed/routing.git^3eb59e9471858c83891979793f1dd29cca156919
 src-git telephony https://git.openwrt.org/feed/telephony.git^2a4541d46199ac96fac214d02c908402831c4dc6
 src-git fanchmwrt https://github.com/fanchmwrt/fanchmwrt-packages.git
+src-git nss_packages https://github.com/qosmio/nss-packages.git;NSS-12.5-K6.x
+src-git sqm_scripts_nss https://github.com/qosmio/sqm-scripts-nss.git
+src-git kwrt_packages https://github.com/kiddin9/kwrt-packages.git
